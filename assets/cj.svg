@@ -1,0 +1,9 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<g fill="#0c253f">
+<path id="tooth" d="M46 1h8l1 10H45zM46 99h8l1-10H45z"/>
+<use href="#tooth" transform="rotate(22.5 50 50)"/><use href="#tooth" transform="rotate(45 50 50)"/><use href="#tooth" transform="rotate(67.5 50 50)"/><use href="#tooth" transform="rotate(90 50 50)"/><use href="#tooth" transform="rotate(112.5 50 50)"/><use href="#tooth" transform="rotate(135 50 50)"/><use href="#tooth" transform="rotate(157.5 50 50)"/>
+<circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" fill="white"/>
+<path d="M66 26H43Q33 26 29 36L21 55Q17 66 29 66H37L51 53H37Q34 53 36 49L39 42Q40 39 45 39H53Z"/>
+<path d="M65 37H79L69 63Q65 74 53 74H33L46 61H51Q55 61 57 56Z"/>
+<path d="M66 34H80L82 28H68z" fill="#ed5b20"/>
+</g></svg>

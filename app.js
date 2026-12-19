@@ -68,6 +68,7 @@ function mark(link,active) {
   else link.removeAttribute('aria-current');
 }
 function selectView(hash) {
+  $('.steel-list .chosen')?.classList.remove('chosen');
   const view = routes.get(hash);
   if (!view) return;
   const {tab,panel,options} = view;
@@ -116,6 +117,15 @@ document.addEventListener('click',e=>{
   e.preventDefault();
   if (location.hash !== a.hash) history.pushState(null,'',a.hash);
   selectView(a.hash);
+  if (a.hasAttribute('data-specs')) {
+    const table = $('.steel-list');
+    const row = table.querySelectorAll('dl > div')[a.dataset.specs];
+    if (row) row.classList.add('chosen');
+    const target = row || table;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block: row ? 'center' : 'start'});
+    return;
+  }
   if (a.classList.contains('product-link')) {
     routes.get(a.hash).options.find(link => link.hash===a.hash).focus({preventScroll:true});
   }
@@ -178,13 +188,16 @@ function showPhoto(i) {
   const btn=group[photoIndex],pic=btn.querySelector('img');
   big.src=pic.src;
   big.alt=pic.alt;
-  $('#caption').textContent=btn.dataset.title||pic.alt;
+  const imageOnly = btn.hasAttribute('data-image-only');
+  viewer.classList.toggle('image-only', imageOnly);
+  viewer.setAttribute('aria-labelledby',imageOnly ? 'big' : 'caption');
+  $('#caption').textContent=imageOnly ? '' : (btn.dataset.title||pic.alt);
   $('#use').textContent=btn.dataset.info||'';
 }
 const photos=$$('.photo');
 photos.forEach(btn=>{
   btn.setAttribute('aria-label',viewer.dataset.zoom+' '+(btn.dataset.title||btn.querySelector('img').alt));
-  btn.insertAdjacentHTML('beforeend','<svg class="icon zoom" aria-hidden="true"><use href="#zoom"/></svg>');
+  if (!btn.hasAttribute('data-image-only')) btn.insertAdjacentHTML('beforeend','<svg class="icon zoom" aria-hidden="true"><use href="#zoom"/></svg>');
   btn.onclick=()=>{
     const scope = btn.closest('.area, .machines, .products');
     group = scope ? Array.from(scope.querySelectorAll('.photo')).filter(b => !b.closest('[hidden]')) : [btn];
